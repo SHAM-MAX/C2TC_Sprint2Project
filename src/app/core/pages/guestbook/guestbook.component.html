@@ -1,0 +1,83 @@
+<div class="page">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <h2>Guest Book</h2>
+        <p>View and manage customer feedback</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat-card blue">
+            <div class="icon">
+                <i class="bi bi-chat-left-text"></i>
+            </div>
+            <div>
+                <strong>{{ totalReviews }}</strong>
+                <span>Total Reviews</span>
+            </div>
+        </div>
+
+        <div class="stat-card yellow">
+            <div class="icon">
+                <i class="bi bi-star-fill"></i>
+            </div>
+            <div>
+                <strong>{{ averageRating }}</strong>
+                <span>Average Rating</span>
+            </div>
+        </div>
+
+        <div class="stat-card green">
+            <div class="icon">
+                <i class="bi bi-emoji-smile"></i>
+            </div>
+            <div>
+                <strong>{{ positiveReviews }}</strong>
+                <span>Positive Reviews</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENT CARD -->
+    <div class="card">
+
+        <h3>Customer Feedback</h3>
+
+        <!-- LOADING -->
+        <div *ngIf="loading" class="loading">Loading reviews...</div>
+
+        <!-- EMPTY -->
+        <div *ngIf="!loading && reviews.length === 0" class="empty">
+            No reviews available
+        </div>
+
+        <!-- REVIEWS -->
+        <div class="feedback" *ngFor="let r of reviews">
+            <div class="left">
+                <strong>{{ r.name }}</strong>
+                <div class="date">{{ formatDate(r.createdAt) }}</div>
+                <p>{{ r.message }}</p>
+            </div>
+
+            <div class="right">
+                <div class="stars">
+                    <i class="bi bi-star-fill" *ngFor="let _ of stars(r.rating)"></i>
+                    <i class="bi bi-star" *ngFor="let _ of emptyStars(r.rating)"></i>
+                </div>
+
+                <!-- 🔥 UPDATED DELETE BUTTON -->
+                <button class="delete" (click)="requestDelete(r.guestId)">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 🔥 REUSABLE CONFIRM TOAST -->
+<app-confirm-toast [visible]="showDeleteToast" message="Delete this review?" confirmText="Delete" cancelText="Cancel"
+    [danger]="true" (confirm)="confirmDelete()" (cancel)="closeDeleteToast()">
+</app-confirm-toast>

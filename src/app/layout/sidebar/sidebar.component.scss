@@ -1,0 +1,102 @@
+/* SIDEBAR ROOT */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+
+    /* SOLID NAVY — EXACT AS REQUESTED */
+    background-color: #0f162a;
+
+    color: #e5e7eb;
+    display: flex;
+    flex-direction: column;
+
+    /* VERY IMPORTANT */
+    overflow: hidden;
+    z-index: 1000;
+}
+
+/* BRAND */
+.sidebar-brand {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* MENU */
+.sidebar-menu {
+    flex: 1;
+    padding: 12px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+
+    text-decoration: none;
+    font-size: 20px;
+    color: #c7d2fe;
+
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-menu a:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+}
+
+/* ACTIVE STATE */
+.sidebar-menu a.active {
+    background-color: rgba(59, 130, 246, 0.25);
+    color: #ffffff;
+    box-shadow: inset 4px 0 0 #3b82f6;
+}
+
+/* ICONS (NO EMOJIS, PROFESSIONAL) */
+.sidebar-menu i {
+    font-size: 18px;
+    width: 20px;
+    text-align: center;
+}
+
+/* USER */
+.sidebar-user {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sidebar-user .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.sidebar-user .name {
+    font-size: 14px;
+}
+
+.sidebar-user .role {
+    font-size: 11px;
+    color: #93c5fd;
+}

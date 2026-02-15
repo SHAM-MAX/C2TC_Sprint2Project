@@ -1,0 +1,17 @@
+<div class="toast-overlay" *ngIf="visible">
+    <div class="confirm-toast">
+
+        <p>{{ message }}</p>
+
+        <div class="actions">
+            <button class="btn-confirm" [class.danger]="danger" (click)="confirm.emit()">
+                {{ confirmText }}
+            </button>
+
+            <button class="btn-cancel" (click)="cancel.emit()">
+                {{ cancelText }}
+            </button>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,30 @@
+:root {
+    /* Layout */
+    --sidebar-width: 260px;
+    --navbar-height: 64px;
+    --content-bg: #f5f7fb;
+
+    /* Sidebar */
+    --sidebar-bg-start: #0b2239;
+    --sidebar-bg-end: #103a56;
+    --sidebar-text: #cfd8e3;
+    --sidebar-active: #1e88e5;
+
+    /* Cards */
+    --card-radius: 14px;
+    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+
+    --blue-soft: #eef4ff;
+    --orange-soft: #fff4e5;
+    --green-soft: #eaf7ee;
+    --purple-soft: #f3e8fd;
+
+    --blue: #1e88e5;
+    --orange: #fb8c00;
+    --green: #43a047;
+    --purple: #8e24aa;
+
+    /* Text */
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+}

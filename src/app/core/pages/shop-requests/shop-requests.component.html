@@ -1,0 +1,80 @@
+<h2 class="page-title">Shop Requests</h2>
+<p class="subtitle">Review and manage shop creation requests</p>
+
+<div *ngIf="loading" class="loading">Loading...</div>
+
+<div class="cards" *ngIf="!loading">
+
+    <div class="request-card" *ngFor="let shop of pendingShops" [class.approved]="isApproving(shop.shopId)"
+        [class.rejected]="isRejecting(shop.shopId)">
+
+        <!-- TOP -->
+        <div class="card-top">
+            <div>
+                <h4>{{ shop.shopName }}</h4>
+                <div class="category">{{ shop.shopCategory }}</div>
+            </div>
+
+            <span class="badge" [class.approved]="isApproving(shop.shopId)" [class.rejected]="isRejecting(shop.shopId)"
+                [class.pending]="!isApproving(shop.shopId) && !isRejecting(shop.shopId)">
+                {{
+                isApproving(shop.shopId)
+                ? 'APPROVED'
+                : isRejecting(shop.shopId)
+                ? 'REJECTED'
+                : 'PENDING'
+                }}
+            </span>
+        </div>
+
+        <p class="desc">
+            Premium shop registered under {{ shop.shopCategory }}
+        </p>
+
+        <div class="meta">
+            <span><i class="bi bi-person"></i> {{ shop.shopOwnerName }}</span>
+            <span><i class="bi bi-clipboard-check"></i> {{ shop.leaseStatus }}</span>
+        </div>
+
+        <!-- APPROVED MESSAGE -->
+        <div class="approved-msg" *ngIf="isApproving(shop.shopId)">
+            ✔ Shop approved successfully
+        </div>
+
+        <!-- REJECTED MESSAGE -->
+        <div class="rejected-msg" *ngIf="isRejecting(shop.shopId)">
+            ✖ Shop rejected
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="actions" *ngIf="!isApproving(shop.shopId) && !isRejecting(shop.shopId)">
+
+            <button class="btn-outline">
+                <i class="bi bi-eye"></i> Review
+            </button>
+
+            <!-- 🔥 UPDATED APPROVE -->
+            <button class="btn-approve" (click)="requestAction(shop.shopId, 'approve')">
+                <i class="bi bi-check-lg"></i>
+            </button>
+
+            <!-- 🔥 UPDATED REJECT -->
+            <button class="btn-reject" (click)="requestAction(shop.shopId, 'reject')">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<div *ngIf="!loading && pendingShops.length === 0" class="empty">
+    No pending shop requests.
+</div>
+
+<!-- 🔥 DUAL CONFIRM TOAST -->
+<app-confirm-toast [visible]="showConfirmToast"
+    [message]="actionType === 'approve' ? 'Approve this shop?' : 'Reject this shop?'"
+    [confirmText]="actionType === 'approve' ? 'Approve' : 'Reject'" cancelText="Cancel"
+    [danger]="actionType === 'reject'" (confirm)="confirmAction()" (cancel)="closeToast()">
+</app-confirm-toast>

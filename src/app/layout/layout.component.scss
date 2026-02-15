@@ -1,0 +1,264 @@
+/* ================= LAYOUT ================= */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f6f8fb;
+    position: relative;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    width: 260px;
+    background: #0f162a;
+    color: #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+
+/* Desktop collapsed */
+.sidebar.collapsed {
+    width: 80px;
+}
+
+.sidebar.collapsed .label,
+.sidebar.collapsed .admin-info {
+    display: none;
+}
+
+/* Mobile hidden by default */
+@media (max-width: 992px) {
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        height: 100vh;
+    }
+
+    .sidebar.mobile-open {
+        left: 0;
+    }
+}
+
+/* ================= OVERLAY ================= */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+}
+
+/* ================= LOGO ================= */
+
+.logo {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ================= MENU ================= */
+
+.menu {
+    flex: 1;
+    padding: 10px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #cbd5e1;
+    transition: 0.2s ease;
+}
+
+.menu a:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.menu a.active {
+    background: rgba(59, 130, 246, 0.2);
+    color: white;
+}
+
+.menu span {
+    font-size: 1.1rem;
+}
+
+/* ================= ADMIN ================= */
+
+.admin {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: white;
+}
+
+/* ================= MAIN ================= */
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    height: 64px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 24px;
+}
+
+/* Left hamburger */
+.menu-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #111827;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Right section */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Notification */
+.notification {
+    position: relative;
+    font-size: 20px;
+    cursor: pointer;
+    color: #374151;
+
+    display: flex;
+    align-items: center;
+}
+
+.notification .dot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 8px;
+    height: 8px;
+    background: #ef4444;
+    border-radius: 50%;
+}
+
+/* User block */
+.user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    color: #111827;
+}
+
+.user img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+/* ================= CONTENT ================= */
+
+.content {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+/* Responsive padding */
+@media (max-width: 768px) {
+    .content {
+        padding: 16px;
+    }
+}
+
+/* COLLAPSED STATE (OVERRIDES ONLY) */
+.layout.sidebar-collapsed {
+
+    .sidebar {
+        width: 72px;
+        padding: 20px 10px;
+    }
+
+    .label,
+    .admin-info {
+        display: none;
+    }
+
+    .menu a {
+        justify-content: center;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .admin {
+        justify-content: center;
+    }
+}
+
+/* ===== RESPONSIVE LAYOUT ===== */
+
+@media (max-width: 992px) {
+
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        height: 100vh;
+        width: 260px;
+        transition: left 0.3s ease;
+        z-index: 1000;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        width: 100%;
+    }
+}

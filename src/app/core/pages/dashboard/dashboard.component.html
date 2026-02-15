@@ -1,0 +1,141 @@
+<div class="dashboard" *ngIf="!loading">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <h1>Admin Dashboard</h1>
+        <p class="subtitle">Manage your shopping mall operations</p>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="stats-grid">
+
+        <!-- ACTIVE SHOPS -->
+        <div class="stats-card card-blue">
+            <div class="card-top">
+                <span class="label">Active Shops</span>
+                <div class="icon-circle blue">
+                    <i class="bi bi-shop"></i>
+                </div>
+            </div>
+
+            <h2>{{ summary.activeShops }}</h2>
+
+            <small class="trend positive">
+                ↑ 12% vs last month
+            </small>
+        </div>
+
+        <!-- PENDING REQUESTS -->
+        <div class="stats-card card-orange">
+            <div class="card-top">
+                <span class="label">Pending Requests</span>
+                <div class="icon-circle orange">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+            </div>
+
+            <h2>{{ summary.pendingRequests }}</h2>
+
+            <small class="trend neutral">
+                Awaiting admin approval
+            </small>
+        </div>
+
+        <!-- TOTAL CUSTOMERS -->
+        <div class="stats-card card-green">
+            <div class="card-top">
+                <span class="label">Total Customers</span>
+                <div class="icon-circle green">
+                    <i class="bi bi-people"></i>
+                </div>
+            </div>
+
+            <h2>{{ summary.customers }}</h2>
+
+            <small class="trend positive">
+                ↑ 8% vs last month
+            </small>
+        </div>
+
+        <!-- GUEST REVIEWS -->
+        <div class="stats-card card-purple">
+            <div class="card-top">
+                <span class="label">Guest Reviews</span>
+                <div class="icon-circle purple">
+                    <i class="bi bi-chat-dots"></i>
+                </div>
+            </div>
+
+            <h2>{{ summary.guestReviews }}</h2>
+
+            <small class="trend neutral">
+                Latest customer feedback
+            </small>
+        </div>
+
+    </div>
+
+
+    <!-- ACTIVE SHOPS TABLE -->
+    <section class="active-shops-wrapper" *ngIf="!loading">
+
+        <div class="active-shops-card">
+
+            <div class="section-header">
+                <h3>Active Shops</h3>
+
+                <button class="manage-btn" (click)="toggleManageMode()">
+                    {{ manageMode ? 'Done' : 'Manage Shops' }}
+                </button>
+            </div>
+
+
+
+            <table class="shops-table" *ngIf="activeShops.length > 0">
+                <thead>
+                    <tr>
+                        <th>Shop Name</th>
+                        <th>Owner</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let shop of activeShops">
+                        <td>{{ shop.shopName }}</td>
+                        <td>{{ shop.shopOwnerName }}</td>
+                        <td>{{ shop.shopCategory }}</td>
+                        <td>
+                            <span class="status approved">{{ shop.shopStatus }}</span>
+                        </td>
+                        <td>
+                            <ng-container *ngIf="!manageMode">
+                                <i class="bi bi-eye"></i>
+                            </ng-container>
+
+                            <ng-container *ngIf="manageMode">
+                                <button class="btn-danger" (click)="requestDelete(shop.shopId)">
+                                    Delete
+                                </button>
+
+                            </ng-container>
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+
+
+            <div *ngIf="activeShops.length === 0" class="empty">
+                No active shops
+            </div>
+
+        </div>
+
+    </section>
+
+    <app-confirm-toast [visible]="showDeleteToast" message="Delete this shop?" confirmText="Delete" cancelText="Cancel"
+        [danger]="true" (confirm)="confirmDelete()" (cancel)="closeDeleteToast()">
+    </app-confirm-toast>

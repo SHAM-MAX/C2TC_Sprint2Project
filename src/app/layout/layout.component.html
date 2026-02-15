@@ -1,0 +1,86 @@
+<div class="layout">
+
+    <!-- MOBILE OVERLAY -->
+    <div class="overlay" *ngIf="sidebarCollapsed && isMobile" (click)="closeSidebarMobile()">
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" [class.collapsed]="sidebarCollapsed && !isMobile"
+        [class.mobile-open]="sidebarCollapsed && isMobile">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <i class="bi bi-building"></i>
+            <span class="label">Mall Manager</span>
+        </div>
+
+        <!-- MENU -->
+        <nav class="menu">
+            <a routerLink="/dashboard" routerLinkActive="active" (click)="closeSidebarMobile()"
+                [routerLinkActiveOptions]="{ exact: true }">
+                <i class="bi bi-grid"></i>
+                <span class="label">Dashboard</span>
+            </a>
+
+            <a routerLink="/shop-requests" routerLinkActive="active" (click)="closeSidebarMobile()">
+                <i class="bi bi-shop"></i>
+                <span class="label">Shop Requests</span>
+            </a>
+
+            <a routerLink="/categories" routerLinkActive="active" (click)="closeSidebarMobile()">
+                <i class="bi bi-tags"></i>
+                <span class="label">Categories</span>
+            </a>
+
+            <a routerLink="/guestbook" routerLinkActive="active" (click)="closeSidebarMobile()">
+                <i class="bi bi-chat-left-text"></i>
+                <span class="label">Guest Book</span>
+            </a>
+
+            <a routerLink="/notifications" routerLinkActive="active" (click)="closeSidebarMobile()">
+                <i class="bi bi-bell"></i>
+                <span class="label">Notifications</span>
+            </a>
+        </nav>
+
+        <!-- ADMIN -->
+        <div class="admin">
+            <div class="avatar">A</div>
+            <div class="admin-info">
+                <div class="name">Mall Administrator</div>
+                <div class="role">ADMIN</div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- NAVBAR -->
+        <header class="navbar">
+            <button class="menu-btn" (click)="toggleSidebar()">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="nav-right">
+                <div class="notification">
+                    <i class="bi bi-bell"></i>
+                    <span class="dot"></span>
+                </div>
+
+                <div class="user">
+                    <img src="https://ui-avatars.com/api/?name=M+A&background=2563eb&color=fff" />
+                    <span>Mall Administrator</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <main class="content">
+            <router-outlet></router-outlet>
+        </main>
+
+    </div>
+
+</div>

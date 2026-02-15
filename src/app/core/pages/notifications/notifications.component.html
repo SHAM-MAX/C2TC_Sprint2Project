@@ -1,0 +1,77 @@
+<div class="page">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div>
+            <h2>Notifications</h2>
+            <p>Send notifications to shop owners</p>
+        </div>
+
+        <button class="primary-btn" (click)="openModal()">
+            + New Notification
+        </button>
+    </div>
+
+    <!-- LIST -->
+    <div class="card">
+        <h3>Sent Notifications</h3>
+
+        <div *ngIf="loading" class="loading">Loading...</div>
+
+        <div *ngIf="!loading && notifications.length === 0" class="empty">
+            No notifications sent yet
+        </div>
+
+        <div class="notification" *ngFor="let n of notifications">
+            <div class="icon">
+                <i class="bi" [class.bi-check-circle-fill]="n.type === 'APPROVAL'"
+                    [class.bi-megaphone-fill]="n.type === 'ANNOUNCEMENT'">
+                </i>
+            </div>
+
+            <div class="content">
+                <strong>{{ n.title }}</strong>
+                <p>{{ n.message }}</p>
+
+                <div class="meta">
+                    <span>Shop ID: {{ n.shopId }}</span>
+                    <span>{{ n.createdAt | date:'mediumDate' }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" *ngIf="showModal">
+    <div class="modal">
+
+        <h3>New Notification</h3>
+
+        <label>Shop</label>
+        <select [(ngModel)]="form.shopId">
+            <option value="0" disabled>Select a shop</option>
+            <option *ngFor="let shop of approvedShops" [value]="shop.shopId">
+                {{ shop.shopName }} ({{ shop.shopOwnerName }}) — ID: {{ shop.shopId }}
+            </option>
+        </select>
+
+        <label>Title</label>
+        <input type="text" [(ngModel)]="form.title" />
+
+        <label>Message</label>
+        <textarea [(ngModel)]="form.message"></textarea>
+
+        <label>Type</label>
+        <select [(ngModel)]="form.type">
+            <option value="ANNOUNCEMENT">Announcement</option>
+            <option value="APPROVAL">Approval</option>
+        </select>
+
+        <div class="modal-actions">
+            <button class="primary-btn" (click)="sendNotification()">Send</button>
+            <button class="cancel-btn" (click)="closeModal()">Cancel</button>
+        </div>
+
+    </div>
+</div>

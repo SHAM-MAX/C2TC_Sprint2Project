@@ -1,0 +1,56 @@
+<!-- categories.component.html -->
+
+<div class="page-header">
+    <h2>Product Categories</h2>
+    <button class="primary-btn" (click)="openAddCategory()">+ Add Category</button>
+</div>
+
+<div class="category-grid">
+    <div class="category-card" *ngFor="let category of categories">
+
+        <div class="category-icon">
+            <i class="bi bi-box"></i>
+        </div>
+
+        <div class="category-content">
+            <h3>{{ category.categoryName }}</h3>
+            <p>{{ category.description }}</p>
+        </div>
+
+        <div class="category-actions">
+            <button class="edit-btn" (click)="openEditCategory(category)">
+                <i class="bi bi-pencil"></i> Edit
+            </button>
+
+            <button class="delete-btn" (click)="requestDelete(category.categoryId)">
+                <i class="bi bi-trash"></i>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-backdrop" *ngIf="showModal">
+    <div class="modal">
+        <h3>{{ isEditMode ? 'Edit Category' : 'Add Category' }}</h3>
+
+        <label>Category Name</label>
+        <input type="text" [(ngModel)]="formCategory.categoryName" />
+
+        <label>Description</label>
+        <textarea [(ngModel)]="formCategory.description"></textarea>
+
+        <div class="modal-actions">
+            <button class="primary-btn" (click)="saveCategory()">
+                {{ isEditMode ? 'Update' : 'Add' }}
+            </button>
+            <button class="cancel-btn" (click)="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- CONFIRM DELETE TOAST -->
+<app-confirm-toast [visible]="showDeleteToast" message="Delete this category?" confirmText="Delete" cancelText="Cancel"
+    [danger]="true" (confirm)="confirmDelete()" (cancel)="closeDeleteToast()">
+</app-confirm-toast>
